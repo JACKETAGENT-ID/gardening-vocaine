@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rooftop Garden Co-op</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-leaf">❦</span>
+      <div>
+        <h1>Rooftop Garden Co-op</h1>
+        <p class="subtitle">A city rooftop community garden — grow together, harvest together.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-label">Day</span><span class="stat-value" id="stat-day">1</span></div>
+      <div class="stat"><span class="stat-label">Season</span><span class="stat-value" id="stat-season">Spring</span></div>
+      <div class="stat"><span class="stat-label">Coins</span><span class="stat-value" id="stat-coins">40 🪙</span></div>
+      <div class="stat"><span class="stat-label">Water tank</span><span class="stat-value" id="stat-water">10 💧</span></div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="garden-panel">
+      <div id="garden-head">
+        <h2 id="garden-title">The Rooftop Beds</h2>
+        <span id="weather-chip">☀️ Sunny — bees are out</span>
+      </div>
+      <canvas id="garden" width="780" height="470"></canvas>
+      <div id="plot-tip">Click a plot to use the tool in hand. Keys: <b>1</b> Can · <b>2</b> Trowel · <b>3</b> Basket · <b>Space</b> End Day</div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="card" id="toolbelt">
+        <h3>🧰 Tool Belt — in hand</h3>
+        <div class="tools">
+          <button class="tool selected" data-tool="can" id="tool-can">
+            <span class="tool-icon">🚿</span><span class="tool-name">Watering Can</span>
+            <span class="tool-note">waters 1 plot · 1 💧</span>
+          </button>
+          <button class="tool" data-tool="trowel" id="tool-trowel">
+            <span class="tool-icon">🌱</span><span class="tool-name">Trowel</span>
+            <span class="tool-note">plants the chosen seed</span>
+          </button>
+          <button class="tool" data-tool="basket" id="tool-basket">
+            <span class="tool-icon">🧺</span><span class="tool-name">Harvest Basket</span>
+            <span class="tool-note">picks ripe crops</span>
+          </button>
+        </div>
+        <p class="inhand">Holding: <b id="inhand-name">Watering Can</b> <span id="inhand-hint">— click a bed to water it</span></p>
+      </section>
+
+      <section class="card" id="seed-box">
+        <h3>🌰 Seed Inventory</h3>
+        <div id="seed-list"></div>
+        <p class="hint">Click a seed to choose it, then use the Trowel on an empty plot. Seeds cost coins.</p>
+      </section>
+
+      <section class="card" id="harvest-box">
+        <h3>🧺 Harvest Inventory</h3>
+        <div id="harvest-list"></div>
+        <p class="hint">Ripe crops sell at the co-op market when you pick them.</p>
+      </section>
+
+      <section class="card" id="calendar-card">
+        <h3>📅 Season Calendar — <span id="cal-season">Spring</span></h3>
+        <div id="calendar"></div>
+        <div id="season-bar"><div id="season-fill"></div></div>
+        <p class="hint" id="season-note">Tomatoes love Spring sun. Strawberries peak in Summer.</p>
+      </section>
+
+      <button id="end-day">☀️ End Day →</button>
+    </aside>
+  </main>
+
+  <footer id="logbar">
+    <span id="log">Welcome to the rooftop! Plant seeds, keep the soil damp, and watch the bees work.</span>
+    <span id="score-line">Harvested: <b id="stat-harvested">0</b> · Best day: <b id="stat-best">0</b> 🪙</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
